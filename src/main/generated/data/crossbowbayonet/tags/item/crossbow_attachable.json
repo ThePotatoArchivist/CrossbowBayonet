@@ -1,0 +1,17 @@
+{
+  "values": [
+    "#minecraft:swords",
+    {
+      "id": "#c:knives",
+      "required": false
+    },
+    {
+      "id": "#c:tools/knives",
+      "required": false
+    },
+    {
+      "id": "#c:tools/knife",
+      "required": false
+    }
+  ]
+}
