@@ -3,7 +3,7 @@
 	"package": "archives.tater.crossbowbayonet.client.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
-		"ExampleClientMixin"
+      "MinecraftMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

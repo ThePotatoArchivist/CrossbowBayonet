@@ -7,12 +7,16 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.component.PiercingWeapon;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import java.util.Optional;
 
 public class CrossbowBayonet implements ModInitializer {
 	public static final String MOD_ID = "crossbowbayonet";
@@ -36,6 +40,13 @@ public class CrossbowBayonet implements ModInitializer {
 					.networkSynchronized(ItemStackTemplate.STREAM_CODEC)
 					.cacheEncoding()
 					.build()
+	);
+
+	public static final PiercingWeapon CROSSBOW_PIERCING = new PiercingWeapon(
+			false,
+			false,
+			Optional.of(SoundEvents.SPEAR_ATTACK),
+			Optional.of(SoundEvents.SPEAR_HIT)
 	);
 
 	@Override
