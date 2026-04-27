@@ -5,13 +5,13 @@ import archives.tater.crossbowbayonet.CrossbowBayonet;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
+import net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier;
 
 import com.mojang.math.Transformation;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.item.properties.select.DisplayContext;
 import net.minecraft.client.renderer.special.SpecialModelRenderers;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.Items;
@@ -41,7 +41,7 @@ public class CrossbowBayonetClient implements ClientModInitializer {
 		});
 
 		ModelLoadingPlugin.register(pluginContext -> {
-			pluginContext.modifyItemModelBeforeBake().register((model, context) -> {
+			pluginContext.modifyItemModelBeforeBake().register(ModelModifier.WRAP_PHASE, (model, context) -> {
 				if (!CROSSBOWS.contains(context.itemId())) return model;
 				return composite(
 						model,
