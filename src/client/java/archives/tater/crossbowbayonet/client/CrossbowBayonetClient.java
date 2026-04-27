@@ -3,6 +3,7 @@ package archives.tater.crossbowbayonet.client;
 import archives.tater.crossbowbayonet.CrossbowBayonet;
 
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
 
 import com.mojang.math.Transformation;
@@ -10,6 +11,7 @@ import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.item.properties.select.DisplayContext;
 import net.minecraft.client.renderer.special.SpecialModelRenderers;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.Items;
@@ -34,6 +36,9 @@ public class CrossbowBayonetClient implements ClientModInitializer {
 		// This entrypoint is suitable for setting up client-specific logic, such as rendering.
 
 		SpecialModelRenderers.ID_MAPPER.put(CrossbowBayonet.id("crossbow_attachment"), CrossbowAttachmentSpecialRenderer.Unbaked.CODEC);
+
+		ItemTooltipCallback.EVENT.register((stack, tooltipContext, tooltipFlag, lines) -> {
+		});
 
 		ModelLoadingPlugin.register(pluginContext -> {
 			pluginContext.modifyItemModelBeforeBake().register((model, context) -> {
