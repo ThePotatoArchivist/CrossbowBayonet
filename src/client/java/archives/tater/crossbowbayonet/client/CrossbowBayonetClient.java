@@ -48,12 +48,10 @@ public class CrossbowBayonetClient implements ClientModInitializer {
 						select(
 								new DisplayContext(),
 								attachmentSpecialRenderer(new Transformation(
-										new Vector3f(0f, 1f, 0.5f - 1.5f / 16),
+										new Vector3f(0f, 1f, 0.5f - 1f / 16),
 										null,
-										null,
-										new Quaternionf()
-												.rotateAxis(-HALF_PI, -1, 1, 0)
-												.rotateZ(HALF_PI)
+										new Vector3f(2f, 2f, 1f),
+										null
 								)),
 								when(ItemDisplayContext.GUI, attachmentSpecialRenderer(new Transformation(
 										new Vector3f(0.5f, 0.5f, 0.5f - 1f /16),

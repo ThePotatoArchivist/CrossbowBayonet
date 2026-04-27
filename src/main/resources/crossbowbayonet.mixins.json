@@ -3,6 +3,7 @@
   "package": "archives.tater.crossbowbayonet.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
+    "ApplyEntityImpulseMixin",
     "ItemMixin",
     "ItemStackMixin",
     "component.DataComponentHolderMixin"
